@@ -1,11 +1,9 @@
-# app/api/routes/auth.py
-
 from fastapi import APIRouter, Depends
-from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_async_db
 from app.api.deps import get_current_user
+
 from app.models.user import User
 
 from app.schemas.auth import (
@@ -21,9 +19,9 @@ from app.services.auth_service import auth_service
 router = APIRouter()
 
 
-# ==========================
+# ==========================================
 # Register
-# ==========================
+# ==========================================
 
 @router.post(
     "/register",
@@ -35,46 +33,44 @@ async def register(
     db: AsyncSession = Depends(get_async_db),
 ):
     """
-    Register a new student account.
+    Register a new user.
     """
-    return await auth_service.register(db, data)
+    return await auth_service.register(
+        db=db,
+        data=data,
+    )
 
 
-# ==========================
-# OAuth2 Login (Swagger Authorize)
-# ==========================
+# ==========================================
+# Login (JSON Request)
+# ==========================================
 
 @router.post(
     "/login",
     response_model=TokenResponse,
 )
 async def login(
-    form_data: OAuth2PasswordRequestForm = Depends(),
+    data: LoginRequest,
     db: AsyncSession = Depends(get_async_db),
 ):
     """
-    OAuth2 compatible login.
+    Login using JSON request body.
 
-    Username = Email
-    Password = Password
-
-    Swagger Authorize will automatically call this endpoint.
+    Example:
+    {
+        "email": "deepakraja@gmail.com",
+        "password": "Deepak@123"
+    }
     """
-
-    login_data = LoginRequest(
-        email=form_data.username,
-        password=form_data.password,
-    )
-
     return await auth_service.login(
         db=db,
-        data=login_data,
+        data=data,
     )
 
 
-# ==========================
+# ==========================================
 # Current User
-# ==========================
+# ==========================================
 
 @router.get(
     "/me",
@@ -84,6 +80,6 @@ async def get_me(
     current_user: User = Depends(get_current_user),
 ):
     """
-    Return currently authenticated user.
+    Get logged in user.
     """
     return current_user
