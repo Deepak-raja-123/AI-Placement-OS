@@ -1,22 +1,24 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from sqlalchemy.ext.asyncio import AsyncEngine
-
 from app.core.config import settings
 from app.core.database import Base, engine
 
-# IMPORTANT: Import all models so SQLAlchemy knows about them
+# Import all models
 from app.models.user import User
+from app.models.profile import StudentProfile
 
 from app.core.exceptions import register_exception_handlers
+
 from app.middleware.auth import AuthMiddleware
 from app.middleware.logger import RequestLoggerMiddleware
 from app.middleware.rate_limit import RateLimitMiddleware
+
 from app.api import api_router
 
 
 def create_application() -> FastAPI:
+
     application = FastAPI(
         title=settings.PROJECT_NAME,
         version=settings.VERSION,
@@ -35,6 +37,7 @@ def create_application() -> FastAPI:
 
     application.add_middleware(RequestLoggerMiddleware)
     application.add_middleware(AuthMiddleware)
+
     application.add_middleware(
         RateLimitMiddleware,
         max_requests=120,
@@ -43,15 +46,20 @@ def create_application() -> FastAPI:
 
     register_exception_handlers(application)
 
-    application.include_router(api_router, prefix=settings.API_V1_STR)
+    application.include_router(
+        api_router,
+        prefix=settings.API_V1_STR,
+    )
 
     @application.on_event("startup")
     async def startup():
+
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
 
     @application.get("/health", tags=["Health"])
     async def health():
+
         return {
             "status": "online",
             "project": settings.PROJECT_NAME,
@@ -65,6 +73,7 @@ app = create_application()
 
 
 if __name__ == "__main__":
+
     import uvicorn
 
     uvicorn.run(
