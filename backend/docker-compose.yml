@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # 1. FastAPI Backend Service
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai_placement_os_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=production
+      - DEBUG=True
+      - SECRET_KEY=SUPER_SECRET_AI_PLACEMENT_OS_JWT_KEY_CHANGE_IN_PRODUCTION
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres_password@db:5432/ai_placement_os_db
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - .:/app
+      - uploads_data:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # 2. PostgreSQL Database Service
+  db:
+    image: postgres:16-alpine
+    container_name: ai_placement_os_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: ai_placement_os_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 3. Redis Cache Service
+  redis:
+    image: redis:7-alpine
+    container_name: ai_placement_os_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+  uploads_data:
