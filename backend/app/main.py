@@ -1,84 +1,107 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.core.database import Base, engine
-
-# Import all models
-from app.models.user import User
-from app.models.profile import StudentProfile
-
+from app.core.database import engine, Base
 from app.core.exceptions import register_exception_handlers
 
-from app.middleware.auth import AuthMiddleware
-from app.middleware.logger import RequestLoggerMiddleware
-from app.middleware.rate_limit import RateLimitMiddleware
+# ============================================================
+# Import all models so SQLAlchemy knows about all tables
+# ============================================================
+
+from app.models.user import User
+from app.models.profile import StudentProfile
+from app.models.resume import ResumeAnalysis
+
+# ============================================================
+# Import API routers
+# ============================================================
 
 from app.api import api_router
 
 
-def create_application() -> FastAPI:
+# ============================================================
+# Application lifespan
+# ============================================================
 
-    application = FastAPI(
-        title=settings.PROJECT_NAME,
-        version=settings.VERSION,
-        openapi_url=f"{settings.API_V1_STR}/openapi.json",
-        docs_url="/docs",
-        redoc_url="/redoc",
-    )
+@asynccontextmanager
+async def lifespan(app: FastAPI):
 
-    application.add_middleware(
-        CORSMiddleware,
-        allow_origins=settings.CORS_ORIGINS,
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
+    # --------------------------------------------------------
+    # Create database tables
+    # --------------------------------------------------------
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
 
-    application.add_middleware(RequestLoggerMiddleware)
-    application.add_middleware(AuthMiddleware)
+    yield
 
-    application.add_middleware(
-        RateLimitMiddleware,
-        max_requests=120,
-        window_seconds=60,
-    )
-
-    register_exception_handlers(application)
-
-    application.include_router(
-        api_router,
-        prefix=settings.API_V1_STR,
-    )
-
-    @application.on_event("startup")
-    async def startup():
-
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-
-    @application.get("/health", tags=["Health"])
-    async def health():
-
-        return {
-            "status": "online",
-            "project": settings.PROJECT_NAME,
-            "version": settings.VERSION,
-        }
-
-    return application
+    # --------------------------------------------------------
+    # Shutdown
+    # --------------------------------------------------------
+    await engine.dispose()
 
 
-app = create_application()
+# ============================================================
+# FastAPI application
+# ============================================================
+
+app = FastAPI(
+    title=settings.PROJECT_NAME,
+    version=settings.VERSION,
+    description="AI Placement OS Backend API",
+    lifespan=lifespan,
+)
 
 
-if __name__ == "__main__":
+# ============================================================
+# Register exception handlers
+# ============================================================
 
-    import uvicorn
+register_exception_handlers(app)
 
-    uvicorn.run(
-        "app.main:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=True,
-    )
+
+# ============================================================
+# CORS
+# ============================================================
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# ============================================================
+# Include API routes
+# ============================================================
+
+app.include_router(api_router)
+
+
+# ============================================================
+# Root endpoint
+# ============================================================
+
+@app.get("/")
+async def root():
+    return {
+        "message": "AI Placement OS API is running",
+        "version": settings.VERSION,
+        "docs": "/docs",
+    }
+
+
+# ============================================================
+# Health check
+# ============================================================
+
+@app.get("/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "service": "AI Placement OS",
+    }

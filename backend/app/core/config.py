@@ -1,5 +1,6 @@
 from functools import lru_cache
 from typing import List
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -27,25 +28,32 @@ class Settings(BaseSettings):
     DB_PASSWORD: str = "postgres"
     DB_NAME: str = "ai_placement_os"
 
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/ai_placement_os"
+    DATABASE_URL: str = (
+        "postgresql+asyncpg://postgres:postgres@localhost:5432/ai_placement_os"
+    )
 
     # ==========================
-    # JWT Authentication
+    # JWT
     # ==========================
     SECRET_KEY: str
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     # ==========================
-    # Gemini AI
+    # Gemini
     # ==========================
     GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
 
     # ==========================
-    # Frontend / CORS
+    # Frontend
     # ==========================
     FRONTEND_URL: str = "http://localhost:3000"
-    CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:5173"]
+
+    CORS_ORIGINS: List[str] = [
+        "http://localhost:3000",
+        "http://localhost:5173",
+    ]
 
     model_config = SettingsConfigDict(
         env_file=".env",
