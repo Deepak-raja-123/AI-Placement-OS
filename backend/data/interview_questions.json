@@ -1,0 +1,383 @@
+[
+    {
+        "id": "INT001",
+        "category": "Behavioral",
+        "difficulty": "Medium",
+        "question": "How do you handle conflict in a software engineering team?",
+        "expected_topics": [
+            "communication",
+            "teamwork",
+            "problem solving",
+            "conflict resolution"
+        ],
+        "recommended_structure": "STAR",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT002",
+        "category": "HR",
+        "difficulty": "Easy",
+        "question": "Tell me about yourself.",
+        "expected_topics": [
+            "education",
+            "skills",
+            "projects",
+            "career goals"
+        ],
+        "recommended_structure": "Present-Past-Future",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture",
+            "Wipro"
+        ]
+    },
+    {
+        "id": "INT003",
+        "category": "HR",
+        "difficulty": "Medium",
+        "question": "Why should we hire you?",
+        "expected_topics": [
+            "skills",
+            "strengths",
+            "experience",
+            "value to company"
+        ],
+        "recommended_structure": "STAR",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT004",
+        "category": "HR",
+        "difficulty": "Medium",
+        "question": "What is your greatest strength?",
+        "expected_topics": [
+            "strength",
+            "example",
+            "impact",
+            "self awareness"
+        ],
+        "recommended_structure": "STAR",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Wipro"
+        ]
+    },
+    {
+        "id": "INT005",
+        "category": "HR",
+        "difficulty": "Medium",
+        "question": "What is your greatest weakness and how are you improving it?",
+        "expected_topics": [
+            "weakness",
+            "self awareness",
+            "improvement",
+            "action"
+        ],
+        "recommended_structure": "STAR",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT006",
+        "category": "Project",
+        "difficulty": "Medium",
+        "question": "Explain your most challenging software project.",
+        "expected_topics": [
+            "project",
+            "problem",
+            "technology",
+            "solution",
+            "result"
+        ],
+        "recommended_structure": "STAR",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT007",
+        "category": "Project",
+        "difficulty": "Hard",
+        "question": "What was the biggest technical challenge you faced in your project?",
+        "expected_topics": [
+            "technical challenge",
+            "debugging",
+            "solution",
+            "technology",
+            "result"
+        ],
+        "recommended_structure": "STAR",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT008",
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "What is the difference between a list and a tuple in Python?",
+        "expected_topics": [
+            "list",
+            "tuple",
+            "mutable",
+            "immutable"
+        ],
+        "recommended_structure": "Concept-Example",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys"
+        ]
+    },
+    {
+        "id": "INT009",
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What are Python decorators and where would you use them?",
+        "expected_topics": [
+            "decorator",
+            "function",
+            "wrapper",
+            "reusability"
+        ],
+        "recommended_structure": "Concept-Example",
+        "companies": [
+            "ZOHO",
+            "Accenture",
+            "Infosys"
+        ]
+    },
+    {
+        "id": "INT010",
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "Explain the four main principles of object-oriented programming.",
+        "expected_topics": [
+            "encapsulation",
+            "inheritance",
+            "polymorphism",
+            "abstraction"
+        ],
+        "recommended_structure": "Concept-Example",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Wipro"
+        ]
+    },
+    {
+        "id": "INT011",
+        "category": "DSA",
+        "difficulty": "Medium",
+        "question": "Explain how binary search works and what its time complexity is.",
+        "expected_topics": [
+            "sorted array",
+            "divide and conquer",
+            "middle element",
+            "O(log n)"
+        ],
+        "recommended_structure": "Concept-Example",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT012",
+        "category": "DSA",
+        "difficulty": "Medium",
+        "question": "What is the difference between an array and a linked list?",
+        "expected_topics": [
+            "array",
+            "linked list",
+            "memory",
+            "access",
+            "insertion"
+        ],
+        "recommended_structure": "Comparison",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys"
+        ]
+    },
+    {
+        "id": "INT013",
+        "category": "DBMS",
+        "difficulty": "Medium",
+        "question": "What is database normalization and why is it important?",
+        "expected_topics": [
+            "normalization",
+            "redundancy",
+            "data integrity",
+            "normal forms"
+        ],
+        "recommended_structure": "Concept-Example",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys"
+        ]
+    },
+    {
+        "id": "INT014",
+        "category": "SQL",
+        "difficulty": "Medium",
+        "question": "How would you find the second highest salary from an employee table?",
+        "expected_topics": [
+            "SQL",
+            "ORDER BY",
+            "LIMIT",
+            "subquery",
+            "DENSE_RANK"
+        ],
+        "recommended_structure": "Approach-Query",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT015",
+        "category": "Operating Systems",
+        "difficulty": "Medium",
+        "question": "What is the difference between a process and a thread?",
+        "expected_topics": [
+            "process",
+            "thread",
+            "memory",
+            "concurrency"
+        ],
+        "recommended_structure": "Comparison",
+        "companies": [
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT016",
+        "category": "Computer Networks",
+        "difficulty": "Medium",
+        "question": "What is the difference between TCP and UDP?",
+        "expected_topics": [
+            "TCP",
+            "UDP",
+            "connection",
+            "reliability",
+            "speed"
+        ],
+        "recommended_structure": "Comparison",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys"
+        ]
+    },
+    {
+        "id": "INT017",
+        "category": "AI/ML",
+        "difficulty": "Medium",
+        "question": "What is overfitting in machine learning and how can you prevent it?",
+        "expected_topics": [
+            "overfitting",
+            "training data",
+            "validation",
+            "regularization",
+            "cross validation"
+        ],
+        "recommended_structure": "Concept-Solution",
+        "companies": [
+            "ZOHO",
+            "Accenture",
+            "Infosys"
+        ]
+    },
+    {
+        "id": "INT018",
+        "category": "AI/ML",
+        "difficulty": "Medium",
+        "question": "What is the difference between supervised and unsupervised learning?",
+        "expected_topics": [
+            "supervised learning",
+            "unsupervised learning",
+            "labels",
+            "classification",
+            "clustering"
+        ],
+        "recommended_structure": "Comparison-Example",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT019",
+        "category": "Behavioral",
+        "difficulty": "Medium",
+        "question": "Tell me about a time when you failed and what you learned from it.",
+        "expected_topics": [
+            "failure",
+            "responsibility",
+            "learning",
+            "improvement"
+        ],
+        "recommended_structure": "STAR",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    },
+    {
+        "id": "INT020",
+        "category": "Behavioral",
+        "difficulty": "Medium",
+        "question": "Describe a situation where you had to work under a tight deadline.",
+        "expected_topics": [
+            "deadline",
+            "planning",
+            "prioritization",
+            "teamwork",
+            "result"
+        ],
+        "recommended_structure": "STAR",
+        "companies": [
+            "ZOHO",
+            "TCS",
+            "Infosys",
+            "Accenture"
+        ]
+    }
+]

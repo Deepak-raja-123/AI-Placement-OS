@@ -1,0 +1,10 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, Loader2 } from 'lucide-react';
+import Link from 'next/link';
+import { Sidebar } from '@/components/layout/Sidebar';
+import { Navbar } from '@/components/layout/Navbar';
+import { getGameHistory, GameHistoryItem } from '@/services/games';
+
+export default function GameHistoryPage() { const [items, setItems] = useState<GameHistoryItem[] | null>(null); const [error, setError] = useState(''); useEffect(() => { getGameHistory().then(setItems).catch(() => setError('Unable to load game history.')); }, []); return <Shell><main className="mx-auto w-full max-w-5xl space-y-5 p-5 sm:p-8"><Link href="/games" className="inline-flex items-center gap-2 text-sm text-slate-400"><ArrowLeft className="h-4 w-4" /> Games</Link><h1 className="text-3xl font-bold text-white">Game history</h1>{items === null && !error ? <Loader2 className="h-7 w-7 animate-spin text-cyan-300" /> : error ? <p className="text-rose-300">{error}</p> : items?.length ? <div className="overflow-x-auto rounded-2xl border border-slate-800"><table className="w-full text-left text-sm"><thead className="bg-slate-900 text-slate-400"><tr><th className="p-4">Game</th><th className="p-4">Date</th><th className="p-4">Score</th><th className="p-4">XP</th><th className="p-4">Result</th></tr></thead><tbody className="divide-y divide-slate-800 text-slate-200">{items.map((item, index) => <tr key={`${item.id}-${index}`}><td className="p-4">{item.game_type}</td><td className="p-4">{new Date(item.played_at).toLocaleDateString()}</td><td className="p-4">{item.score}/{item.max_score}</td><td className="p-4 text-amber-300">+{item.xp_earned}</td><td className="p-4 text-emerald-300">Complete</td></tr>)}</tbody></table></div> : <p className="rounded-xl border border-dashed border-slate-800 p-8 text-center text-slate-500">No game history yet.</p>}</main></Shell> }
+function Shell({ children }: { children: React.ReactNode }) { return <div className="flex min-h-screen bg-slate-950"><Sidebar /><div className="flex min-w-0 flex-1 flex-col"><Navbar />{children}</div></div> }

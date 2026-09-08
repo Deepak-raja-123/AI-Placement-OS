@@ -1,0 +1,12 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, Loader2, Medal } from 'lucide-react';
+import Link from 'next/link';
+import { Sidebar } from '@/components/layout/Sidebar';
+import { Navbar } from '@/components/layout/Navbar';
+import { getLeaderboard } from '@/services/games';
+
+type Period = 'global' | 'weekly' | 'monthly';
+type Row = { rank: number; user: string; xp: number; score: number };
+export default function LeaderboardPage() { const [period, setPeriod] = useState<Period>('global'); const [rows, setRows] = useState<Row[] | null>(null); const [error, setError] = useState(''); useEffect(() => { setRows(null); getLeaderboard(period).then(setRows).catch(() => setError('Unable to load leaderboard.')); }, [period]); return <Shell><main className="mx-auto w-full max-w-5xl space-y-5 p-5 sm:p-8"><Link href="/games" className="inline-flex items-center gap-2 text-sm text-slate-400"><ArrowLeft className="h-4 w-4" /> Games</Link><div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-3xl font-bold text-white">Leaderboard</h1><div className="flex rounded-xl border border-slate-800 bg-slate-900 p-1">{(['global', 'weekly', 'monthly'] as Period[]).map((value) => <button key={value} onClick={() => setPeriod(value)} className={`rounded-lg px-3 py-2 text-xs capitalize ${period === value ? 'bg-cyan-400 font-bold text-slate-950' : 'text-slate-400'}`}>{value}</button>)}</div></div>{rows === null && !error ? <Loader2 className="h-7 w-7 animate-spin text-cyan-300" /> : error ? <p className="text-rose-300">{error}</p> : rows?.length ? <div className="space-y-2">{rows.map((row) => <div key={`${row.rank}-${row.user}`} className="flex items-center gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-4"><Medal className="h-5 w-5 text-amber-300" /><span className="w-8 text-slate-500">#{row.rank}</span><span className="flex-1 font-semibold text-white">{row.user}</span><span className="text-slate-400">{row.score} score</span><span className="text-amber-300">{row.xp} XP</span></div>)}</div> : <p className="rounded-xl border border-dashed border-slate-800 p-8 text-center text-slate-500">No leaderboard data yet.</p>}</main></Shell> }
+function Shell({ children }: { children: React.ReactNode }) { return <div className="flex min-h-screen bg-slate-950"><Sidebar /><div className="flex min-w-0 flex-1 flex-col"><Navbar />{children}</div></div> }

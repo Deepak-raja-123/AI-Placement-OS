@@ -1,0 +1,22 @@
+You are an AI Analytics Engine calculating Placement Readiness.
+
+Student Data:
+- CGPA: {cgpa} | Backlogs: {backlogs}
+- Coding Level: {coding_level} | Solved Problems: {solved_count}
+- Resume ATS Score: {ats_score}%
+- Interview Confidence: {interview_score}%
+- Target Company: {target_company}
+
+Generate JSON output:
+{
+  "overall_score": 78,
+  "breakdown": {
+    "coding": 80,
+    "communication": 65,
+    "resume": 90,
+    "technical": 75,
+    "projects": 70,
+    "aptitude": 68
+  },
+  "explanation": "High technical accuracy, but communication score needs improvement via mock voice interviews."
+}

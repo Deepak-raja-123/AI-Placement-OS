@@ -1,0 +1,187 @@
+{
+  "timestamp": "2026-09-04T20:45:10.325703",
+  "country": "in",
+  "tests": [
+    {
+      "location_query": "Dindigul",
+      "description": "Dindigul only",
+      "status_code": 200,
+      "count": 13,
+      "pages": 1,
+      "results_returned": 10,
+      "titles": [
+        "Sales Officer - Retail Liability",
+        "Area Manager - Dindigul",
+        "Customer Service"
+      ],
+      "locations": [
+        "Dindigul, Tamil Nadu",
+        "Dindigul, Tamil Nadu",
+        "Dindigul, Tamil Nadu"
+      ]
+    },
+    {
+      "location_query": "Dindigul, Tamil Nadu",
+      "description": "Dindigul with state",
+      "status_code": 200,
+      "count": 13,
+      "pages": 1,
+      "results_returned": 10,
+      "titles": [
+        "Sales Officer - Retail Liability",
+        "Area Manager - Dindigul",
+        "Customer Service"
+      ],
+      "locations": [
+        "Dindigul, Tamil Nadu",
+        "Dindigul, Tamil Nadu",
+        "Dindigul, Tamil Nadu"
+      ]
+    },
+    {
+      "location_query": "Tenkasi",
+      "description": "Tenkasi only",
+      "status_code": 200,
+      "count": 2,
+      "pages": 1,
+      "results_returned": 2,
+      "titles": [
+        "Sales and Marketing Officer",
+        "Area Manager -Tenkasi"
+      ],
+      "locations": [
+        "Tenkasi, Tirunelveli",
+        "Tenkasi, Tirunelveli"
+      ]
+    },
+    {
+      "location_query": "Tenkasi, Tamil Nadu",
+      "description": "Tenkasi with state",
+      "status_code": 200,
+      "count": 2,
+      "pages": 1,
+      "results_returned": 2,
+      "titles": [
+        "Sales and Marketing Officer",
+        "Area Manager -Tenkasi"
+      ],
+      "locations": [
+        "Tenkasi, Tirunelveli",
+        "Tenkasi, Tirunelveli"
+      ]
+    },
+    {
+      "location_query": "Coimbatore",
+      "description": "Coimbatore only",
+      "status_code": 200,
+      "count": 1871,
+      "pages": 1,
+      "results_returned": 10,
+      "titles": [
+        "Junior Architect",
+        "Relationship Manager",
+        "Fashion Designer"
+      ],
+      "locations": [
+        "Coimbatore North, Coimbatore",
+        "Coimbatore, Tamil Nadu",
+        "Coimbatore, Tamil Nadu"
+      ]
+    },
+    {
+      "location_query": "Coimbatore, Tamil Nadu",
+      "description": "Coimbatore with state",
+      "status_code": 200,
+      "count": 1871,
+      "pages": 1,
+      "results_returned": 10,
+      "titles": [
+        "Junior Architect",
+        "Relationship Manager",
+        "Fashion Designer"
+      ],
+      "locations": [
+        "Coimbatore North, Coimbatore",
+        "Coimbatore, Tamil Nadu",
+        "Coimbatore, Tamil Nadu"
+      ]
+    },
+    {
+      "location_query": "Madurai",
+      "description": "Madurai only",
+      "status_code": 200,
+      "count": 324,
+      "pages": 1,
+      "results_returned": 10,
+      "titles": [
+        "Artificial Intelligence Consultant",
+        "Director of Business Development",
+        "Rebar Detailer"
+      ],
+      "locations": [
+        "Madurai, Tamil Nadu",
+        "Madurai, Tamil Nadu",
+        "Madurai, Tamil Nadu"
+      ]
+    },
+    {
+      "location_query": "Madurai, Tamil Nadu",
+      "description": "Madurai with state",
+      "status_code": 200,
+      "count": 324,
+      "pages": 1,
+      "results_returned": 10,
+      "titles": [
+        "Artificial Intelligence Consultant",
+        "Director of Business Development",
+        "Rebar Detailer"
+      ],
+      "locations": [
+        "Madurai, Tamil Nadu",
+        "Madurai, Tamil Nadu",
+        "Madurai, Tamil Nadu"
+      ]
+    },
+    {
+      "location_query": "Tiruchirappalli",
+      "description": "Tiruchirappalli only",
+      "status_code": 200,
+      "count": 151,
+      "pages": 1,
+      "results_returned": 10,
+      "titles": [
+        "Engineer / Senior Engineer - Casting Development",
+        "Sales Development Executive",
+        "Branch Manager| Tiruchirappalli"
+      ],
+      "locations": [
+        "Tiruchirappalli, Tamil Nadu",
+        "Tiruchirappalli, Tamil Nadu",
+        "Tiruchirappalli, Tamil Nadu"
+      ]
+    },
+    {
+      "location_query": "Tiruchirappalli, Tamil Nadu",
+      "description": "Tiruchirappalli with state",
+      "status_code": 200,
+      "count": 151,
+      "pages": 1,
+      "results_returned": 10,
+      "titles": [
+        "Engineer / Senior Engineer - Casting Development",
+        "Sales Development Executive",
+        "Branch Manager| Tiruchirappalli"
+      ],
+      "locations": [
+        "Tiruchirappalli, Tamil Nadu",
+        "Tiruchirappalli, Tamil Nadu",
+        "Tiruchirappalli, Tamil Nadu"
+      ]
+    }
+  ],
+  "summary": {
+    "total_tests": 10,
+    "successful_tests": 10,
+    "failed_tests": 0
+  }
+}
