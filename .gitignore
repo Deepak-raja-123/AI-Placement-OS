@@ -25,3 +25,5 @@ uploads/
 Thumbs.db
 # Code execution temporary files
 backend/temp/
+
+!.env.example
