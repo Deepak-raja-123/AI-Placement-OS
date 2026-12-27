@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="40" viewBox="0 0 128 40" role="img" aria-label="TypeScript">
+  <defs>
+    <linearGradient id="badge_typescript_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080e22"/>
+      <stop offset="100%" stop-color="#111330"/>
+    </linearGradient>
+    <linearGradient id="badge_typescript_st" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="126" height="38" rx="10" fill="url(#badge_typescript_bg)" stroke="url(#badge_typescript_st)" stroke-width="1.2"/>
+  <rect x="2" y="2" width="124" height="18" rx="9" fill="#ffffff" fill-opacity="0.04"/>
+  <rect x="13" y="11" width="18" height="18" rx="4" fill="#2563eb" fill-opacity="0.26" stroke="#38bdf8" stroke-width="1.5"/><text x="22" y="24.2" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="800" fill="#bae6fd">TS</text>
+  <text x="36" y="24.5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.1" fill="#e2e8f0">TypeScript</text>
+  <circle cx="117" cy="20" r="2.2" fill="#38bdf8">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
+</svg>
