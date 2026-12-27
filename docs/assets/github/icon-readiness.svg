@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="Placement Readiness Score">
+  <defs>
+    <linearGradient id="icon_readiness_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1228"/>
+      <stop offset="100%" stop-color="#17133a"/>
+    </linearGradient>
+    <linearGradient id="icon_readiness_st" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.58"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="41" height="41" rx="11" fill="url(#icon_readiness_bg)" stroke="url(#icon_readiness_st)" stroke-width="1.4"/>
+  <rect x="3" y="3" width="38" height="19" rx="9" fill="#ffffff" fill-opacity="0.05"/>
+  <circle cx="22" cy="22" r="10.5" fill="none" stroke="#1e293b" stroke-width="3"/><circle cx="22" cy="22" r="10.5" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-dasharray="48 66" transform="rotate(-90 22 22)"><animate attributeName="stroke-dasharray" values="38 66;54 66;38 66" dur="4s" repeatCount="indefinite"/></circle><polyline points="17.5,22.2 20.8,25.5 27,18.8" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

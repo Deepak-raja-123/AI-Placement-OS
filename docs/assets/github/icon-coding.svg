@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="Coding Practice">
+  <defs>
+    <linearGradient id="icon_coding_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1228"/>
+      <stop offset="100%" stop-color="#17133a"/>
+    </linearGradient>
+    <linearGradient id="icon_coding_st" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.58"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="41" height="41" rx="11" fill="url(#icon_coding_bg)" stroke="url(#icon_coding_st)" stroke-width="1.4"/>
+  <rect x="3" y="3" width="38" height="19" rx="9" fill="#ffffff" fill-opacity="0.05"/>
+  <polyline points="17.5,15 11,22 17.5,29" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="26.5,15 33,22 26.5,29" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="24" y1="13" x2="20" y2="31" stroke="#e2e8f0" stroke-width="1.9" stroke-linecap="round"><animate attributeName="opacity" values="1;0.45;1" dur="2.8s" repeatCount="indefinite"/></line>
+</svg>

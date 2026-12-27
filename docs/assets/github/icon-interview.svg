@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="Mock Interviews">
+  <defs>
+    <linearGradient id="icon_interview_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1228"/>
+      <stop offset="100%" stop-color="#17133a"/>
+    </linearGradient>
+    <linearGradient id="icon_interview_st" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.58"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="41" height="41" rx="11" fill="url(#icon_interview_bg)" stroke="url(#icon_interview_st)" stroke-width="1.4"/>
+  <rect x="3" y="3" width="38" height="19" rx="9" fill="#ffffff" fill-opacity="0.05"/>
+  <rect x="18" y="11" width="8" height="14" rx="4" fill="none" stroke="#c4b5fd" stroke-width="2"/><path d="M14,21 C14,25.6 17.6,29 22,29 C26.4,29 30,25.6 30,21" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="29" x2="22" y2="33" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/><line x1="17.5" y1="33" x2="26.5" y2="33" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="18" r="1.8" fill="#38bdf8"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite"/></circle>
+</svg>
